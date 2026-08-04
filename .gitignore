@@ -1,0 +1,6 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+sim_build_makefile_MODE*/
+sim_build_pytest_MODE_*/
