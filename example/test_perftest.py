@@ -9,9 +9,9 @@
 #   make <n>                                  # run mode n only
 #
 # Two unrelated things are called "mode" here, so this file keeps them apart:
-# MODE 1-7 (bandwidth_mode) selects the okHost datapath configuration: the AXI
-# and AXI-Stream bus widths (the MODE tables in perftest/perftest_top.v) and the
-# clock frequency (the CLK_FREQUENCY_MHZ table in okHost.v, which the BFM reads).
+# SIM_BWMODE 1-7 (bandwidth_mode) selects the okHost datapath configuration: the
+# AXI and AXI-Stream bus widths (the SIM_BWMODE tables in perftest/perftest_top.v)
+# and the clock frequency (the CLK_FREQUENCY_MHZ table in okHost.v, which the BFM reads).
 # The data pattern each test sweeps internally is the pattern_mode, 0b000-0b111,
 # and is unrelated to it.
 
@@ -1283,7 +1283,7 @@ def test_perftest_runner(bandwidth_mode):
         sources=sources,
         hdl_toplevel="perftest_top",
         always=True,
-        parameters={"MODE": bandwidth_mode},
+        parameters={"SIM_BWMODE": bandwidth_mode},
         waves=True,
         build_dir=build_dir,
         clean=True,

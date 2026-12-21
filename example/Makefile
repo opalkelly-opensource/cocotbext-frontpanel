@@ -38,10 +38,10 @@ all: $(MODES)
 
 $(MODES):
 	@echo "=============================="
-	@echo " Running simulation for MODE=$@"
+	@echo " Running simulation for SIM_BWMODE=$@"
 	@echo "=============================="
 	$(MAKE) -f $(shell cocotb-config --makefiles)/Makefile.sim \
-		COMPILE_ARGS="-P$(COCOTB_TOPLEVEL).MODE=$@" \
+		COMPILE_ARGS="-P$(COCOTB_TOPLEVEL).SIM_BWMODE=$@" \
 		SIM_BUILD=sim_build_makefile_MODE$@ \
 		COCOTB_RESULTS_FILE=sim_build_makefile_MODE$@/results.xml \
 		SIM=$(SIM) \

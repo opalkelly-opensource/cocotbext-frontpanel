@@ -2,35 +2,45 @@
 
 module okHost #
 (
-    parameter integer MODE = 1,
-
-    // Data-bus widths, derived from MODE.
+    // OMIT_SYSMON is unused in the simulation model. It is only included to
+    // provide the exact same module interface as the synthesis module (drop-in replacement).
+    parameter OMIT_SYSMON = 0,
+    // Each AXI interface can be omitted to model a build that removes it.
+    // 0 keeps the interface, 1 removes it. An omitted interface keeps its ports,
+    // driven inactive, and returns error code -27 to a transfer or a reset.
+    // The Python BFM reads these parameters from this instance. No logic here
+    // selects on them.
+    parameter OMIT_AXI_LITE = 0,
+    parameter OMIT_AXI_FULL = 0,
+    parameter OMIT_AXI_STREAM = 0,
+    parameter integer SIM_BWMODE = 3,
+    // Derived width parameters
     parameter integer S_AXIS_TDATA_WIDTH =
-        (MODE == 1) ? 64  :
-        (MODE == 2) ? 128 :
-        (MODE == 3) ? 64  :
-        (MODE == 4) ? 8   :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 64  :
-        (MODE == 7) ? 32  : 64,
+        (SIM_BWMODE == 1) ? 64  :
+        (SIM_BWMODE == 2) ? 128 :
+        (SIM_BWMODE == 3) ? 64  :
+        (SIM_BWMODE == 4) ? 8   :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 64  :
+        (SIM_BWMODE == 7) ? 32  : 64,
 
     parameter integer M_AXIS_TDATA_WIDTH =
-        (MODE == 1) ? 8   :
-        (MODE == 2) ? 8   :
-        (MODE == 3) ? 32  :
-        (MODE == 4) ? 64  :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 8   :
-        (MODE == 7) ? 32  : 32,
+        (SIM_BWMODE == 1) ? 8   :
+        (SIM_BWMODE == 2) ? 8   :
+        (SIM_BWMODE == 3) ? 32  :
+        (SIM_BWMODE == 4) ? 64  :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 8   :
+        (SIM_BWMODE == 7) ? 32  : 32,
 
     parameter integer M_AXI_DATA_WIDTH =
-        (MODE == 1) ? 64  :
-        (MODE == 2) ? 128 :
-        (MODE == 3) ? 64  :
-        (MODE == 4) ? 64  :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 64  :
-        (MODE == 7) ? 32  : 64
+        (SIM_BWMODE == 1) ? 64  :
+        (SIM_BWMODE == 2) ? 128 :
+        (SIM_BWMODE == 3) ? 64  :
+        (SIM_BWMODE == 4) ? 64  :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 64  :
+        (SIM_BWMODE == 7) ? 32  : 64
 )
 (
     output wire         aclk,
@@ -94,16 +104,30 @@ module okHost #
 
     output wire         axis_aresetn,
     output wire         axi_aresetn,
-    output wire         axil_aresetn
+    output wire         axil_aresetn,
+
+    output wire [95:0]  dna,
+    output wire         dna_valid,
+    output wire         board_ready,
+
+    // okUHU, okUH, and okHU carry FrontPanel communication between the USB
+    // controller and the FPGA in hardware. They play no role in simulation.
+    inout  wire         okUHU,
+    input  wire         okUH,
+    output wire         okHU
 );
 
+assign dna         = 96'hA3_B50F_7C82_E619_D4A0_38F7;
+assign dna_valid   = 1'b1;
+assign board_ready = 1'b1;
+
 localparam real CLK_FREQUENCY_MHZ =
-    (MODE == 1) ? 160.00   :
-    (MODE == 2) ? 156.25   :
-    (MODE == 3) ? 156.25   :
-    (MODE == 4) ? 125.00   :
-    (MODE == 5) ? 160.00   :
-    (MODE == 6) ? 125.00   :
-    (MODE == 7) ? 125.00   : 160.00;
+    (SIM_BWMODE == 1) ? 160.00   :
+    (SIM_BWMODE == 2) ? 156.25   :
+    (SIM_BWMODE == 3) ? 156.25   :
+    (SIM_BWMODE == 4) ? 125.00   :
+    (SIM_BWMODE == 5) ? 160.00   :
+    (SIM_BWMODE == 6) ? 125.00   :
+    (SIM_BWMODE == 7) ? 125.00   : 160.00;
 
 endmodule

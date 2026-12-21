@@ -12,31 +12,31 @@
 `default_nettype none
 
 module perftest_top #(
-    parameter MODE = 3,
+    parameter SIM_BWMODE = 3,
     parameter integer S_AXIS_DATA_WIDTH_BITS =
-        (MODE == 1) ? 64  :
-        (MODE == 2) ? 128 :
-        (MODE == 3) ? 64  :
-        (MODE == 4) ? 8   :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 64  :
-        (MODE == 7) ? 32  : 64,
+        (SIM_BWMODE == 1) ? 64  :
+        (SIM_BWMODE == 2) ? 128 :
+        (SIM_BWMODE == 3) ? 64  :
+        (SIM_BWMODE == 4) ? 8   :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 64  :
+        (SIM_BWMODE == 7) ? 32  : 64,
     parameter integer M_AXIS_DATA_WIDTH_BITS =
-        (MODE == 1) ? 8   :
-        (MODE == 2) ? 8   :
-        (MODE == 3) ? 32  :
-        (MODE == 4) ? 64  :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 8   :
-        (MODE == 7) ? 32  : 32,
+        (SIM_BWMODE == 1) ? 8   :
+        (SIM_BWMODE == 2) ? 8   :
+        (SIM_BWMODE == 3) ? 32  :
+        (SIM_BWMODE == 4) ? 64  :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 8   :
+        (SIM_BWMODE == 7) ? 32  : 32,
     parameter integer AXI_DATA_WIDTH_BITS =
-        (MODE == 1) ? 64  :
-        (MODE == 2) ? 128 :
-        (MODE == 3) ? 64  :
-        (MODE == 4) ? 64  :
-        (MODE == 5) ? 32  :
-        (MODE == 6) ? 64  :
-        (MODE == 7) ? 32  : 64
+        (SIM_BWMODE == 1) ? 64  :
+        (SIM_BWMODE == 2) ? 128 :
+        (SIM_BWMODE == 3) ? 64  :
+        (SIM_BWMODE == 4) ? 64  :
+        (SIM_BWMODE == 5) ? 32  :
+        (SIM_BWMODE == 6) ? 64  :
+        (SIM_BWMODE == 7) ? 32  : 64
 )();
 
 wire        aclk;
@@ -170,7 +170,7 @@ perftest_core #(
 );
 
 okHost #(
-    .MODE(MODE)
+    .SIM_BWMODE(SIM_BWMODE)
 ) okHost_i (
     .aclk(aclk),
 

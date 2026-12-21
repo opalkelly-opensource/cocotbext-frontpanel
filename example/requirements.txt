@@ -1,21 +1,22 @@
 # Copyright (c) 2026 Opal Kelly Incorporated
 #
-# The package versions this example was tested with, for v0.1.4.
+# The package versions this example was tested with, for v0.1.5.
 # Generated at release time from a test run that passed. Do not edit by hand.
-# Tested on Linux, Windows and macOS, with Python 3.11, 3.12 and 3.13, against
-# cocotb 2.0.0 and 2.0.1. All 18 combinations passed.
+# Tested on Linux, Windows and macOS, with Python 3.11, 3.12, 3.13 and 3.14,
+# against cocotb 2.0.0 through 2.1.0. 30 combinations passed, chosen so that
+# every pair of values appears at least once.
 #
 # Install with:  pip install -r requirements.txt
 #
 # cocotbext-frontpanel is a pre-built wheel served from the package index
 # named below; everything else comes from PyPI.
 --extra-index-url https://opalkelly-opensource.github.io/cocotbext-frontpanel/simple/
-cocotb==2.0.1
-cocotbext-frontpanel==0.1.4
+cocotb==2.1.0
+cocotbext-frontpanel==0.1.5
 colorama==0.4.6; sys_platform == "win32"
 find_libpython==0.5.1
-iniconfig==2.3.0
-packaging==26.3
-pluggy==1.6.0
-Pygments==2.20.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
 pytest==9.1.1

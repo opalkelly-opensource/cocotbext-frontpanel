@@ -29,6 +29,7 @@ class ErrorCode(enum.IntEnum):
     AXISlaveError = -22
     AXIDecodeError = -23
     GatewareTimeout = -24
+    AXIInterfaceNotPresent = -27
 
 @dataclass(frozen=True)
 class AXIOperationStatistics:
